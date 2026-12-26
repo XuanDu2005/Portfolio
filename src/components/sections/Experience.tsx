@@ -1,9 +1,9 @@
 "use client";
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { experiences } from "@/data/experience";
 import { useT } from "@/i18n/LocaleContext";
-import { motion } from "framer-motion";
 
 const EXP_KEYS = {
   education: "education",
@@ -35,48 +35,45 @@ export function Experience() {
             const description = expDict?.description ?? exp.description;
 
             return (
-              <motion.article
+              <SpotlightCard
                 key={exp.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="glass-panel rounded-xl p-6 md:p-8"
+                delay={index * 0.1}
+                className="group p-6 md:p-8"
               >
                 <div className="flex flex-col justify-between gap-2 md:flex-row md:items-start">
                   <div>
                     <h3 className="text-lg font-semibold text-foreground">
                       {role}
                     </h3>
-                    <p className="text-accent">{company}</p>
+                    <p className="text-accent/90">{company}</p>
                   </div>
-                  <span className="font-mono text-xs text-muted">
+                  <span className="inline-flex self-start rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-muted">
                     {period}
                   </span>
                 </div>
 
-                <ul className="mt-4 space-y-2">
+                <ul className="mt-5 space-y-2.5">
                   {description.map((item) => (
                     <li
                       key={item}
-                      className="flex gap-2 text-sm text-muted before:text-accent before:content-['>']"
+                      className="flex gap-2.5 text-sm leading-relaxed text-muted before:font-mono before:text-white/70 before:content-['>']"
                     >
                       {item}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-foreground"
+                      className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-foreground/90"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </SpotlightCard>
             );
           })}
         </div>

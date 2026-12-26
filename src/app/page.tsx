@@ -3,6 +3,7 @@ import { Capabilities } from "@/components/sections/Capabilities";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
+import { Playground } from "@/components/sections/Playground";
 import { Projects } from "@/components/sections/Projects";
 
 export default function HomePage() {
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Projects />
       <Approach />
       <Experience />
+      <Playground />
       <Contact />
     </>
   );

@@ -2,12 +2,11 @@
 
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { projects } from "@/data/projects";
 import { useT } from "@/i18n/LocaleContext";
 import { ExternalLink, Github } from "lucide-react";
-import { motion } from "framer-motion";
 
-// Map id project → key trong dict `projectsData`
 const PROJECT_KEYS = {
   travelmind: "travelmind",
   "aura-retinal": "aura",
@@ -74,38 +73,40 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, index, featured, dictKey }: ProjectCardProps) {
   const t = useT();
-  const localized = dictKey ? t.projectsData[dictKey as keyof typeof t.projectsData] : undefined;
+  const localized = dictKey
+    ? t.projectsData[dictKey as keyof typeof t.projectsData]
+    : undefined;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      className={`glass-panel glass-panel-hover flex flex-col rounded-xl p-6 ${
-        featured ? "md:col-span-1" : ""
-      }`}
+    <SpotlightCard
+      delay={index * 0.09}
+      className={`group flex flex-col p-6 ${featured ? "md:col-span-1" : ""}`}
     >
-      <div className="mb-3 font-mono text-[10px] tracking-widest text-accent uppercase">
-        {featured ? t.sections.projects.featured : t.sections.projects.repo}
+      <div className="mb-3 flex items-center justify-between">
+        <span className="font-mono text-[10px] tracking-widest text-accent uppercase">
+          {featured ? t.sections.projects.featured : t.sections.projects.repo}
+        </span>
+        <span className="font-mono text-[10px] text-muted/60">
+          {String(index + 1).padStart(2, "0")}
+        </span>
       </div>
-      <h3 className="text-lg font-semibold text-foreground">
+      <h3 className="text-lg font-semibold text-foreground transition-colors group-hover:text-white">
         {localized?.title ?? project.title}
       </h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
         {localized?.description ?? project.description}
       </p>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-md border border-white/8 px-2 py-0.5 font-mono text-[10px] text-muted"
+            className="rounded-md border border-white/8 bg-white/[0.02] px-2 py-0.5 font-mono text-[10px] text-muted transition-colors group-hover:border-white/15 group-hover:text-foreground/85"
           >
             {tag}
           </span>
         ))}
       </div>
-      <div className="mt-5 flex gap-3">
+      <div className="mt-5 flex gap-3 pt-1">
         {project.github && (
           <Button
             href={project.github}
@@ -129,6 +130,6 @@ function ProjectCard({ project, index, featured, dictKey }: ProjectCardProps) {
           </Button>
         )}
       </div>
-    </motion.article>
+    </SpotlightCard>
   );
 }

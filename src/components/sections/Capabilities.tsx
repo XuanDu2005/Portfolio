@@ -1,6 +1,7 @@
 "use client";
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { capabilities } from "@/data/capabilities";
 import { useT } from "@/i18n/LocaleContext";
 import {
@@ -8,12 +9,11 @@ import {
   Cloud,
   Database,
   FlaskConical,
-  Lock,
   Layout,
+  Lock,
   Network,
   Server,
 } from "lucide-react";
-import { motion } from "framer-motion";
 
 const iconMap = {
   api: Network,
@@ -41,21 +41,18 @@ export function Capabilities() {
           description={t.sections.capabilities.description}
         />
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2">
           {CAPABILITY_ORDER.map((key, index) => {
             const capDict = t.capabilities[key];
             const dataTags = capabilities.find((c) => c.id === key)?.tags ?? [];
             const Icon = iconMap[key as keyof typeof iconMap] ?? Network;
             return (
-              <motion.article
+              <SpotlightCard
                 key={key}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="glass-panel glass-panel-hover group rounded-xl p-6"
+                delay={index * 0.08}
+                className="group p-6 md:p-7"
               >
-                <div className="mb-4 inline-flex rounded-lg border border-accent/20 bg-accent/10 p-2.5 text-accent">
+                <div className="mb-4 inline-flex rounded-lg border border-white/15 bg-white/[0.06] p-2.5 text-white transition-transform duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-black">
                   <Icon size={20} />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground">
@@ -64,17 +61,17 @@ export function Capabilities() {
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {capDict.description}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {dataTags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-foreground"
+                      className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-foreground/90 transition-colors group-hover:border-white/20"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </SpotlightCard>
             );
           })}
         </div>

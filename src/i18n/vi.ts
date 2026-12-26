@@ -23,6 +23,7 @@ export const vi = {
     projects: "Dự án",
     approach: "Cách làm việc",
     experience: "Kinh nghiệm",
+    playground: "Trò chơi",
     contact: "Liên hệ",
   },
 
@@ -47,7 +48,7 @@ export const vi = {
     lsTravelmind: "drwxr-xr-x  travelmind/",
     lsAura: "drwxr-xr-x  aura-screening/",
     lsBookings: "drwxr-xr-x  bookings-tickets/",
-    shortcut: "Nhấn ⌘ + K · Ctrl + K · để mở command palette",
+    shortcut: "Gõ lệnh: help · whoami · projects · skills · play · clear",
   },
 
   sections: {
@@ -84,8 +85,15 @@ export const vi = {
       description:
         "Hành trình học tập và làm việc của tôi trong lĩnh vực phát triển web.",
     },
-    contact: {
+    playground: {
       index: "05",
+      label: "interactive playground",
+      title: "Góc Trò Chơi Tương Tác",
+      description:
+        "Thử sức với 3 mini-game nhỏ chạy trực tiếp trên trình duyệt — kiểm tra phản xạ, trí nhớ và tốc độ đập bug của bạn!",
+    },
+    contact: {
+      index: "06",
       label: "liên hệ",
       title: "Liên hệ",
       description:
@@ -187,6 +195,78 @@ export const vi = {
     locationValue: "TP. Hồ Chí Minh, Việt Nam",
     availability: "Tình trạng",
     availabilityValue: "Sẵn sàng cho thực tập & vị trí full-stack",
+    copy: "Sao chép",
+    copied: "Đã chép",
+    quickCardTitle: "Sẵn sàng hợp tác",
+    quickCardStatus: "Đang mở cơ hội thực tập",
+    quickCardDesc:
+      "Tôi luôn hào hứng kết nối về cơ hội thực tập Full-Stack, dự án freelance thú vị hoặc trao đổi kỹ thuật về React, TypeScript & Node.js.",
+    sendEmail: "Gửi email ngay",
+    tryGame: "Chơi thử mini-game",
+  },
+
+  playground: {
+    soundOn: "Âm thanh: Bật",
+    soundOff: "Âm thanh: Tắt",
+    best: "Kỷ lục",
+    score: "Điểm",
+    round: "Lượt",
+    level: "Cấp độ",
+    combo: "Combo",
+    timeLeft: "Còn lại",
+    playAgain: "Chơi lại",
+    startGame: "Bắt đầu",
+    reset: "Đặt lại",
+    tabs: {
+      reflex: {
+        label: "Phản xạ",
+        desc: "Đo tốc độ click (ms)",
+      },
+      memory: {
+        label: "Trí nhớ",
+        desc: "Lặp lại chuỗi ô sáng",
+      },
+      bug: {
+        label: "Đập Bug",
+        desc: "Săn bug trong 20 giây",
+      },
+    },
+    reflex: {
+      idleTitle: "Kiểm tra tốc độ phản xạ",
+      idleHint: "Nhấn bắt đầu. Khi khung chuyển sang màu trắng sáng, click ngay lập tức!",
+      waitTitle: "Đợi tín hiệu...",
+      waitHint: "Đừng nhấn sớm nhé",
+      goTitle: "NHẤN NGAY!",
+      goHint: "Click càng nhanh càng tốt",
+      tooSoonTitle: "Hơi sớm rồi!",
+      tooSoonHint: "Nhấn để thử lại",
+      resultUnit: "ms",
+      avgLabel: "Trung bình",
+      retryHint: "Nhấn vào khung để chơi lượt tiếp theo",
+      rankLightning: "Siêu nhanh · Cấp Esports",
+      rankFast: "Rất nhanh · Phản xạ chuẩn Dev",
+      rankGood: "Khá tốt · Vượt mức trung bình",
+      rankChill: "Thư giãn · Thử lại nào!",
+    },
+    memory: {
+      idleHint: "Quan sát thứ tự các ô phát sáng rồi nhấn lại đúng thứ tự đó.",
+      watching: "Đang phát chuỗi...",
+      yourTurn: "Đến lượt bạn!",
+      wrong: "Sai mất rồi! Thử lại nhé.",
+      levelUp: "Tuyệt vời! Lên cấp tiếp theo...",
+      sequenceLength: "Chuỗi",
+    },
+    bug: {
+      idleHint: "Click vào ô BUG để cộng điểm và tích combo. Tránh click nhầm ô PROD!",
+      running: "Đang săn bug...",
+      finished: "Hết giờ! Tổng kết phiên debug:",
+      squashed: "Đã đập",
+      missed: "Tránh PROD",
+      prodWarn: "Ôi! Bạn vừa xoá nhầm PROD (-2 điểm)",
+      bugLabel: "BUG",
+      prodLabel: "PROD",
+      bonusLabel: "HOT",
+    },
   },
 
   profile: {
@@ -230,6 +310,7 @@ export interface Dictionary {
     projects: string;
     approach: string;
     experience: string;
+    playground: string;
     contact: string;
   };
   hero: {
@@ -269,6 +350,7 @@ export interface Dictionary {
     };
     approach: { index: string; label: string; title: string; description: string };
     experience: { index: string; label: string; title: string; description: string };
+    playground: { index: string; label: string; title: string; description: string };
     contact: { index: string; label: string; title: string; description: string };
   };
   capabilities: {
@@ -309,6 +391,67 @@ export interface Dictionary {
     locationValue: string;
     availability: string;
     availabilityValue: string;
+    copy: string;
+    copied: string;
+    quickCardTitle: string;
+    quickCardStatus: string;
+    quickCardDesc: string;
+    sendEmail: string;
+    tryGame: string;
+  };
+  playground: {
+    soundOn: string;
+    soundOff: string;
+    best: string;
+    score: string;
+    round: string;
+    level: string;
+    combo: string;
+    timeLeft: string;
+    playAgain: string;
+    startGame: string;
+    reset: string;
+    tabs: {
+      reflex: { label: string; desc: string };
+      memory: { label: string; desc: string };
+      bug: { label: string; desc: string };
+    };
+    reflex: {
+      idleTitle: string;
+      idleHint: string;
+      waitTitle: string;
+      waitHint: string;
+      goTitle: string;
+      goHint: string;
+      tooSoonTitle: string;
+      tooSoonHint: string;
+      resultUnit: string;
+      avgLabel: string;
+      retryHint: string;
+      rankLightning: string;
+      rankFast: string;
+      rankGood: string;
+      rankChill: string;
+    };
+    memory: {
+      idleHint: string;
+      watching: string;
+      yourTurn: string;
+      wrong: string;
+      levelUp: string;
+      sequenceLength: string;
+    };
+    bug: {
+      idleHint: string;
+      running: string;
+      finished: string;
+      squashed: string;
+      missed: string;
+      prodWarn: string;
+      bugLabel: string;
+      prodLabel: string;
+      bonusLabel: string;
+    };
   };
   profile: {
     typingPhrases: readonly string[];

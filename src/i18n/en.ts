@@ -24,6 +24,7 @@ export const en: Dictionary = {
     projects: "Projects",
     approach: "Approach",
     experience: "Experience",
+    playground: "Arcade",
     contact: "Contact",
   },
 
@@ -48,7 +49,7 @@ export const en: Dictionary = {
     lsTravelmind: "drwxr-xr-x  travelmind/",
     lsAura: "drwxr-xr-x  aura-screening/",
     lsBookings: "drwxr-xr-x  bookings-tickets/",
-    shortcut: "Press ⌘ + K · Ctrl + K · to open command palette",
+    shortcut: "Try commands: help · whoami · projects · skills · play · clear",
   },
 
   sections: {
@@ -85,8 +86,15 @@ export const en: Dictionary = {
       description:
         "My journey in learning and working in the field of web development.",
     },
-    contact: {
+    playground: {
       index: "05",
+      label: "interactive playground",
+      title: "Interactive Arcade",
+      description:
+        "Take a quick break with 3 built-in mini-games right in your browser — test your reflexes, memory, and bug-squashing speed!",
+    },
+    contact: {
+      index: "06",
       label: "contact",
       title: "Contact",
       description:
@@ -188,6 +196,78 @@ export const en: Dictionary = {
     locationValue: "Ho Chi Minh City, Vietnam",
     availability: "Availability",
     availabilityValue: "Open to internships & junior full-stack roles",
+    copy: "Copy",
+    copied: "Copied",
+    quickCardTitle: "Open to Collaborate",
+    quickCardStatus: "Available for internship",
+    quickCardDesc:
+      "I am always excited to talk about Full-Stack internship opportunities, interesting freelance builds, or technical chats on React, TypeScript & Node.js.",
+    sendEmail: "Send Email",
+    tryGame: "Play a Mini-Game",
+  },
+
+  playground: {
+    soundOn: "Sound: On",
+    soundOff: "Sound: Off",
+    best: "Best",
+    score: "Score",
+    round: "Round",
+    level: "Level",
+    combo: "Combo",
+    timeLeft: "Time",
+    playAgain: "Play Again",
+    startGame: "Start Game",
+    reset: "Reset",
+    tabs: {
+      reflex: {
+        label: "Reflex",
+        desc: "Click speed test (ms)",
+      },
+      memory: {
+        label: "Memory",
+        desc: "Repeat glowing pattern",
+      },
+      bug: {
+        label: "Bug Squash",
+        desc: "20s code debug rush",
+      },
+    },
+    reflex: {
+      idleTitle: "Test your reaction speed",
+      idleHint: "Press start. As soon as the box flashes bright white, click immediately!",
+      waitTitle: "Wait for signal...",
+      waitHint: "Hold your click",
+      goTitle: "CLICK NOW!",
+      goHint: "Tap as fast as possible",
+      tooSoonTitle: "Too soon!",
+      tooSoonHint: "Click to try again",
+      resultUnit: "ms",
+      avgLabel: "Average",
+      retryHint: "Click the pad to play another round",
+      rankLightning: "Lightning · Esports Reflex",
+      rankFast: "Very Fast · Sharp Dev Instinct",
+      rankGood: "Solid · Above Average",
+      rankChill: "Relaxed · Give it another shot!",
+    },
+    memory: {
+      idleHint: "Watch the sequence of glowing tiles, then click them back in the same order.",
+      watching: "Watching sequence...",
+      yourTurn: "Your turn!",
+      wrong: "Wrong tile! Give it another try.",
+      levelUp: "Nice! Next level...",
+      sequenceLength: "Sequence",
+    },
+    bug: {
+      idleHint: "Click BUG tiles to score points and build combos. Avoid PROD tiles!",
+      running: "Squashing bugs...",
+      finished: "Time is up! Debug session summary:",
+      squashed: "Squashed",
+      missed: "Avoid PROD",
+      prodWarn: "Oops! You broke PROD (-2 pts)",
+      bugLabel: "BUG",
+      prodLabel: "PROD",
+      bonusLabel: "HOT",
+    },
   },
 
   profile: {
